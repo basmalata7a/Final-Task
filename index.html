@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>بسمله طه - نظم معلومات</title>
+
+    <style>
+        /* General Page Styling */
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Main Card */
+        .card {
+            background-color: white;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 600px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Headings */
+        h1 {
+            color: #0066cc;
+            font-size: 36px;
+            text-decoration: underline;
+        }
+
+        h2 {
+            color: #555;
+            font-size: 20px;
+        }
+
+        h3 {
+            color: #0066cc;
+            font-size: 22px;
+        }
+
+        /* Paragraphs */
+        p {
+            color: #333;
+            font-size: 18px;
+        }
+
+        /* Buttons */
+        button {
+            background-color: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #004c99;
+            transform: scale(1.05);
+        }
+
+        /* Input Field */
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            text-align: center;
+            width: 200px;
+            max-width: 80%;
+        }
+
+        /* About Section */
+        #about {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border-radius: 10px;
+        }
+
+        /* Mobile Responsive Design */
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px;
+                margin: 15px auto;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 17px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            button {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>بسمله طه</h1>
+
+        <h2>INFORMATION SYSTEMS STUDENT</h2>
+
+        <p>
+            طالبة في نظم معلومات، مهتمة بتصميم صفحات الويب وتحسين تجربة المستخدم.
+        </p>
+
+        <!-- Welcome Button -->
+        <button onclick="sayhello()">اضغط هنا للترحيب</button>
+
+        <p id="welcome-msg"></p>
+
+        <!-- Change Background Button -->
+        <button onclick="changeColor()">غيري لون الخلفية</button>
+
+        <br><br>
+
+        <!-- Grade Checker -->
+        <input type="number" id="score" placeholder="ادخل الدرجة">
+
+        <button onclick="checkgrade()">اضغط للحصول على النتيجة</button>
+
+        <p id="result">النتيجة</p>
+
+        <!-- Show / Hide About Section -->
+        <button onclick="showHide()">إظهار / إخفاء قسم عني</button>
+
+        <div id="about">
+            <h3>عني</h3>
+
+            <p>
+                أحب التكنولوجيا والتصميم، وأتعلم HTML و CSS و JavaScript.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+
+        // Welcome Message
+        function sayhello() {
+            alert("أهلاً بيكي في صفحتي أنا بسمله ❤️");
+
+            document.getElementById("welcome-msg").innerText =
+                "نورتي صفحتي!";
+        }
+
+        // Grade Checker
+        function checkgrade() {
+
+            let degree = Number(document.getElementById("score").value);
+
+            if (document.getElementById("score").value === "" ||
+                degree < 0 || degree > 100) {
+
+                document.getElementById("result").innerText =
+                    "من فضلك أدخلي درجة صحيحة من 0 إلى 100";
+
+            }
+
+            else if (degree >= 50) {
+
+                document.getElementById("result").innerText =
+                    "الطالبة ناجحة";
+
+            }
+
+            else {
+
+                document.getElementById("result").innerText =
+                    "الطالبة راسبة";
+
+            }
+        }
+
+        // Change Background Color
+        function changeColor() {
+
+            document.body.style.backgroundColor = "#ffe0ec";
+
+        }
+
+        // Show / Hide About Section
+        function showHide() {
+
+            var x = document.getElementById("about");
+
+            if (x.style.display === "none") {
+
+                x.style.display = "block";
+
+            }
+
+            else {
+
+                x.style.display = "none";
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>
